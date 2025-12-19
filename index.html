@@ -85,22 +85,21 @@
             }
         }
 
-        #camera-preview {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-
-            /* 👉 RỘNG x2, CAO x1.5 */
-            width: min(76vw, 360px);   /* 180 x 2 */
-            height: auto;
-            aspect-ratio: 4 / 3;       /* giữ tỉ lệ cam */
-
-            border: 2px solid rgba(255, 215, 0, 0.8);
-            border-radius: 12px;
-
-            transform: scaleX(-1);
+        #camera-preview { 
+            position: absolute; 
+            top: 12px; 
+            right: 12px; 
+            
+            width: min(38vw, 180px); /* TO hơn trên mobile */ 
+            aspect-ratio: 4 / 3; /* giữ đúng tỉ lệ cam */ 
+            
+            border: 2px solid rgba(255, 215, 0, 0.8); 
+            border-radius: 12px; 
+            
+            transform: scaleX(-1); 
             opacity: 0.85;
-            z-index: 200;
+            
+            z-index: 200; 
         }
 
 
@@ -443,12 +442,12 @@
 
                         mesh.position.lerp(
                             new THREE.Vector3(0, 0, photoZ),
-                            0.12
+                            0.3
                         );
 
                         mesh.scale.lerp(
                             new THREE.Vector3(photoScale, photoScale, photoScale),
-                            0.12
+                            0.3
                         );
 
                         mesh.lookAt(camera.position);
@@ -531,5 +530,6 @@
         function logError(e) { document.getElementById('error-log').style.display = 'block'; document.getElementById('error-log').innerText += e + "\n"; }
     </script>
 </body>
+
 
 </html>
